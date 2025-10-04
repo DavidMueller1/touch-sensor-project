@@ -20,6 +20,12 @@
       "problemMatcher": []
     },
     {
+      "label": "MP: Run simon_says_gameboy.py (from host)",
+      "type": "shell",
+      "command": "mpremote connect auto run src/simon_says_gameboy.py",
+      "problemMatcher": []
+    },
+    {
       "label": "MP: Open REPL",
       "type": "shell",
       "command": "mpremote connect auto repl",
