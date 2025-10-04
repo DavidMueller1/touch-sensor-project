@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MP: Upload /src to board",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp -r src/ :/",
+      "problemMatcher": []
+    },
+    {
+      "label": "MP: Run main.py (from host)",
+      "type": "shell",
+      "command": "mpremote connect auto run src/main.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "MP: Open REPL",
+      "type": "shell",
+      "command": "mpremote connect auto repl",
+      "problemMatcher": []
+    },
+    {
+      "label": "MP: Soft reset",
+      "type": "shell",
+      "command": "mpremote connect auto soft-reset",
+      "problemMatcher": []
+    }
+  ]
+}

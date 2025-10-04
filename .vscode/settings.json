@@ -1,0 +1,19 @@
+{
+  "python.analysis.typeCheckingMode": "basic",
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "emeraldwalk.runonsave": {
+    "commands": [
+      {
+        // Only trigger when saving files under src/
+        "match": "^src/.*",
+        // Run a VS Code command (not a shell command)
+        "command": "workbench.action.tasks.runTask",
+        "args": "MP: Run main.py (from host)",
+        // Small debounce so rapid saves don’t spam your board
+        "delay": 300
+      }
+    ]
+  }
+}
