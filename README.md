@@ -13,8 +13,9 @@ A classic Simon Says memory game implemented for MicroPython with NeoPixel LED a
 1. **Start**: Press the button when you see the purple welcome flashes
 2. **Watch**: The LED will show a sequence of SHORT (200ms) and LONG (800ms) white flashes
 3. **Repeat**: Use the button to repeat the exact sequence:
-   - **Short press** (50-500ms): Matches SHORT flash
-   - **Long press** (600-1500ms): Matches LONG flash
+   - **Short press** (30-600ms): Matches SHORT flash
+   - **Long press** (500-2000ms): Matches LONG flash
+   - **Yellow feedback**: LED lights up yellow while button is pressed
 4. **Progress**: Each round adds one more pattern to remember
 5. **Game Over**: Make any mistake and see your final score
 6. **Restart**: Press button after game over to play again
@@ -23,7 +24,7 @@ A classic Simon Says memory game implemented for MicroPython with NeoPixel LED a
 
 - **Purple flashes**: Game ready/welcome
 - **White flashes**: Pattern sequence display
-- **Yellow steady**: Waiting for your input
+- **Yellow press feedback**: Lights up when button is pressed
 - **Green flashes**: Correct sequence completed
 - **Blue flash**: Round completed, new pattern added
 - **Red flashes**: Wrong input - game over
@@ -33,7 +34,9 @@ A classic Simon Says memory game implemented for MicroPython with NeoPixel LED a
 
 - **Progressive difficulty**: Starts with 1 pattern, grows indefinitely
 - **Input validation**: Precise timing detection for short/long presses
-- **Timeout protection**: 3-second limit per input sequence
+- **Timeout protection**: 5-second limit per input sequence
+- **Game start preparation**: 2-second pause after starting before first sequence
+- **Level transitions**: 1.5-second pause between levels for preparation
 - **Score tracking**: Shows final sequence length achieved
 - **Visual feedback**: Clear LED indicators for all game states
 - **Instant restart**: Press button after game over to play again
@@ -53,14 +56,16 @@ Key timing parameters can be adjusted in the configuration section:
 SHORT_FLASH_DURATION = 200     # ms
 LONG_FLASH_DURATION = 800      # ms
 
-# Input detection
-SHORT_PRESS_MIN = 50           # ms
-SHORT_PRESS_MAX = 500          # ms
-LONG_PRESS_MIN = 600           # ms
-LONG_PRESS_MAX = 1500          # ms
+# Input detection (More tolerant)
+SHORT_PRESS_MIN = 30           # ms
+SHORT_PRESS_MAX = 600          # ms
+LONG_PRESS_MIN = 500           # ms
+LONG_PRESS_MAX = 2000          # ms
 
 # Game settings
-INPUT_TIMEOUT = 3000           # ms
+INPUT_TIMEOUT = 5000           # ms
+GAME_START_PAUSE = 2000        # ms pause after game start
+LEVEL_PAUSE = 1500             # ms pause between levels
 MAX_SEQUENCE_LENGTH = 20       # patterns
 ```
 

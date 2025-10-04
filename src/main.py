@@ -12,11 +12,13 @@ SHORT_FLASH_DURATION = 200     # ms
 LONG_FLASH_DURATION = 800      # ms
 PATTERN_PAUSE = 200            # ms between flashes
 SEQUENCE_PAUSE = 1000          # ms between showing and listening
-INPUT_TIMEOUT = 3000           # ms to wait for input
+INPUT_TIMEOUT = 5000           # ms to wait for input
 INTER_PATTERN_DELAY = 300      # ms between patterns in sequence
+LEVEL_PAUSE = 1500             # ms pause between levels
+GAME_START_PAUSE = 2000        # ms pause after game start before first sequence
 
 # INPUT DETECTION THRESHOLDS
-SHORT_PRESS_MIN = 50           # ms
+SHORT_PRESS_MIN = 25           # ms
 SHORT_PRESS_MAX = 500          # ms
 LONG_PRESS_MIN = 600           # ms
 LONG_PRESS_MAX = 1500          # ms
@@ -134,11 +136,13 @@ def get_button_press():
     if sensor.value() == 1 and not button_pressed:
         button_pressed = True
         button_press_start = current_time
+        set_led(COLOR_YELLOW)  # Show yellow feedback when pressed
         return None
     
     # Detect button release and measure duration
     elif sensor.value() == 0 and button_pressed:
         button_pressed = False
+        set_led(COLOR_OFF)  # Turn off yellow feedback when released
         press_duration = time_diff_ms(button_press_start)
         pattern = classify_button_press(press_duration)
         
@@ -182,7 +186,8 @@ def show_round_complete():
     """Show round completion feedback"""
     print("Round complete!")
     flash_led(COLOR_BLUE, 500)
-    time.sleep_ms(300)
+    time.sleep_ms(LEVEL_PAUSE)  # Pause between levels
+    print("Get ready for next level...")
 
 def show_error():
     """Show error feedback"""
@@ -210,6 +215,10 @@ def start_new_game():
     global game_state, pattern_sequence, player_input, current_pattern_index, sequence_length
     
     print("\n=== NEW GAME STARTED ===")
+    print("Get ready...")
+    time.sleep_ms(GAME_START_PAUSE)  # Pause before starting first sequence
+    print("Here we go!")
+    
     game_state = STATE_SHOWING
     pattern_sequence = []
     player_input = []
@@ -245,7 +254,7 @@ while True:
         show_sequence()
         reset_input_state()
         game_state = STATE_LISTENING
-        set_led(COLOR_YELLOW)  # Indicate waiting for input
+        set_led(COLOR_OFF)  # Turn off LED, yellow will show on button press
         last_update_time = current_time
     
     elif game_state == STATE_LISTENING:
