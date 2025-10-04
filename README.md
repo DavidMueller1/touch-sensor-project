@@ -24,9 +24,9 @@ A classic Simon Says memory game implemented for MicroPython with NeoPixel LED a
 
 - **Purple flashes**: Game ready/welcome
 - **White flashes**: Pattern sequence display
+- **Blue flash**: Your turn - input prompt after sequence
 - **Yellow press feedback**: Lights up when button is pressed
 - **Green flashes**: Correct sequence completed
-- **Blue flash**: Round completed, new pattern added
 - **Red flashes**: Wrong input - game over
 - **Yellow score flashes**: Final score display
 
@@ -63,9 +63,11 @@ LONG_PRESS_MIN = 500           # ms
 LONG_PRESS_MAX = 2000          # ms
 
 # Game settings
-INPUT_TIMEOUT = 5000           # ms
+INPUT_TIMEOUT = 8000           # ms
 GAME_START_PAUSE = 2000        # ms pause after game start
 LEVEL_PAUSE = 1500             # ms pause between levels
+INPUT_PROMPT_PAUSE = 500       # ms pause before/after input prompt
+INPUT_PROMPT_DURATION = 800    # ms blue flash duration
 MAX_SEQUENCE_LENGTH = 20       # patterns
 ```
 

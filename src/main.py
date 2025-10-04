@@ -16,6 +16,8 @@ INPUT_TIMEOUT = 8000           # ms to wait for input
 INTER_PATTERN_DELAY = 300      # ms between patterns in sequence
 LEVEL_PAUSE = 1500             # ms pause between levels
 GAME_START_PAUSE = 2000        # ms pause after game start before first sequence
+INPUT_PROMPT_PAUSE = 300       # ms pause before showing input prompt
+INPUT_PROMPT_DURATION = 200    # ms duration for blue input prompt
 
 # INPUT DETECTION THRESHOLDS
 SHORT_PRESS_MIN = 25           # ms
@@ -182,10 +184,16 @@ def show_success():
         flash_led(COLOR_GREEN, 150)
         time.sleep_ms(100)
 
+def show_input_prompt():
+    """Show blue light to indicate awaiting user input"""
+    time.sleep_ms(INPUT_PROMPT_PAUSE)  # Pause before prompt
+    print("Your turn!")
+    flash_led(COLOR_BLUE, INPUT_PROMPT_DURATION)
+    time.sleep_ms(INPUT_PROMPT_PAUSE)  # Pause after prompt
+
 def show_round_complete():
     """Show round completion feedback"""
     print("Round complete!")
-    flash_led(COLOR_BLUE, 500)
     time.sleep_ms(LEVEL_PAUSE)  # Pause between levels
     print("Get ready for next level...")
 
@@ -253,6 +261,8 @@ while True:
         # Show the pattern sequence
         show_sequence()
         reset_input_state()
+        # Show blue input prompt after sequence
+        show_input_prompt()
         game_state = STATE_LISTENING
         set_led(COLOR_OFF)  # Turn off LED, yellow will show on button press
         last_update_time = current_time

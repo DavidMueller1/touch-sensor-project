@@ -14,6 +14,12 @@
       "problemMatcher": []
     },
     {
+      "label": "MP: Run oled_test.py (from host)",
+      "type": "shell",
+      "command": "mpremote connect auto run src/oled_test.py",
+      "problemMatcher": []
+    },
+    {
       "label": "MP: Open REPL",
       "type": "shell",
       "command": "mpremote connect auto repl",
