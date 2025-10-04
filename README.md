@@ -34,7 +34,7 @@ A classic Simon Says memory game implemented for MicroPython with NeoPixel LED a
 
 - **Progressive difficulty**: Starts with 1 pattern, grows indefinitely
 - **Input validation**: Precise timing detection for short/long presses
-- **Timeout protection**: 5-second limit per input sequence
+- **Timeout protection**: 5-second limit to start input sequence (not per button press)
 - **Game start preparation**: 2-second pause after starting before first sequence
 - **Level transitions**: 1.5-second pause between levels for preparation
 - **Score tracking**: Shows final sequence length achieved

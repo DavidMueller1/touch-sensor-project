@@ -12,7 +12,7 @@ SHORT_FLASH_DURATION = 200     # ms
 LONG_FLASH_DURATION = 800      # ms
 PATTERN_PAUSE = 200            # ms between flashes
 SEQUENCE_PAUSE = 1000          # ms between showing and listening
-INPUT_TIMEOUT = 5000           # ms to wait for input
+INPUT_TIMEOUT = 8000           # ms to wait for input
 INTER_PATTERN_DELAY = 300      # ms between patterns in sequence
 LEVEL_PAUSE = 1500             # ms pause between levels
 GAME_START_PAUSE = 2000        # ms pause after game start before first sequence
@@ -273,12 +273,11 @@ while True:
                 else:
                     game_state = STATE_GAME_OVER
             
-            # Reset timeout
-            last_update_time = current_time
+            # Don't reset timeout - let player complete entire sequence within timeout
         
-        # Check for timeout
-        elif time_diff_ms(last_update_time) > INPUT_TIMEOUT:
-            print("Input timeout!")
+        # Check for timeout only if no input received at all
+        elif len(player_input) == 0 and time_diff_ms(last_update_time) > INPUT_TIMEOUT:
+            print("Input timeout - no input received!")
             set_led(COLOR_OFF)
             game_state = STATE_GAME_OVER
     
